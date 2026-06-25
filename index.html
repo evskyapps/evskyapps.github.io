@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Gen 4U — Scan & Create QR Codes and Barcodes</title>
+<meta name="description" content="Scan and create QR codes and barcodes in seconds. Custom colors, logos, templates and history — all on your device. Free to use, no account.">
+<!-- Open Graph -->
+<meta property="og:title" content="QR Gen 4U — Scan & Create QR Codes and Barcodes">
+<meta property="og:description" content="Scan and create QR codes & barcodes in seconds. Custom colors, logos, templates and history.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://evskyapps.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23F0640A'/%3E%3Cg fill='white'%3E%3Crect x='24' y='24' width='20' height='20' rx='5'/%3E%3Crect x='56' y='24' width='20' height='20' rx='5'/%3E%3Crect x='24' y='56' width='20' height='20' rx='5'/%3E%3Crect x='56' y='56' width='9' height='9' rx='2'/%3E%3Crect x='68' y='67' width='8' height='9' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --accent:#F0640A; --accent-2:#FF9633; --ink:#15110d; --muted:#6b6660;
+    --bg:#fffaf5; --card:#ffffff; --line:rgba(0,0,0,.07);
+    --radius:24px; --shadow:0 24px 60px rgba(190,90,10,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .accent{color:var(--accent)}
+  .grad-text{background:linear-gradient(120deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(160%) blur(14px);
+    background:rgba(255,250,245,.78);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .brand .logo{width:34px;height:34px;border-radius:9px;display:block}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;border:none;cursor:pointer;
+    border-radius:999px;padding:13px 22px;font-size:15px;transition:transform .15s ease,box-shadow .15s ease}
+  .btn-primary{background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#fff;
+    box-shadow:0 10px 24px rgba(240,100,10,.34)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(240,100,10,.42)}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .nav .btn{padding:10px 18px;font-size:14px}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:72px 0 40px}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(900px 500px at 80% -10%,rgba(255,150,51,.22),transparent 60%),
+    radial-gradient(700px 500px at -10% 20%,rgba(240,100,10,.10),transparent 55%);z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--accent);
+    background:rgba(240,100,10,.10);padding:7px 13px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(34px,5vw,58px);line-height:1.05;font-weight:850;letter-spacing:-.02em}
+  .lead{font-size:clamp(16px,2.2vw,20px);color:var(--muted);margin:18px 0 28px;max-width:540px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .badges{display:flex;gap:22px;margin-top:24px;flex-wrap:wrap;color:var(--muted);font-size:14px;font-weight:600}
+  .badges span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+  /* App Store button */
+  .appstore{display:inline-flex;align-items:center;gap:11px;background:#111;color:#fff;border-radius:14px;
+    padding:11px 20px;transition:transform .15s ease}
+  .appstore:hover{transform:translateY(-2px)}
+  .appstore small{display:block;font-size:11px;opacity:.85;line-height:1.1}
+  .appstore strong{font-size:19px;line-height:1.1;font-weight:700}
+
+  /* Phone mockup */
+  .phone-wrap{display:flex;justify-content:center;perspective:1400px}
+  .phone{width:300px;aspect-ratio:300/620;border-radius:46px;background:#0c0c0d;
+    padding:13px;box-shadow:var(--shadow);transform:rotateY(-12deg) rotateX(4deg);position:relative}
+  .screen{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#f2f2f5;position:relative;display:flex;flex-direction:column}
+  .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:24px;background:#0c0c0d;border-radius:14px;z-index:3}
+  .scr-top{padding:46px 18px 10px;text-align:center;font-weight:800;font-size:16px}
+  .scr-cam{margin:6px 16px;flex:1;border-radius:22px;background:linear-gradient(180deg,#2a2a2e,#111);position:relative;display:flex;align-items:center;justify-content:center}
+  .scr-tabbar{height:62px;background:#fff;border-top:1px solid #eee;display:flex;align-items:center;justify-content:space-around;font-size:9px;color:#9a958f}
+  .scan-btn{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:50px;height:50px;border-radius:50%;
+    background:linear-gradient(120deg,var(--accent-2),var(--accent));box-shadow:0 8px 18px rgba(240,100,10,.5);border:4px solid #fff}
+
+  /* Sections */
+  section{padding:64px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 44px}
+  .sec-head h2{font-size:clamp(26px,3.6vw,40px);font-weight:850;letter-spacing:-.02em}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:17px}
+
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    box-shadow:0 10px 30px rgba(20,17,13,.04);transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(20,17,13,.08)}
+  .ico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    background:rgba(240,100,10,.12);margin-bottom:16px}
+  .ico svg{width:26px;height:26px;stroke:var(--accent);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:18px;font-weight:750;margin-bottom:7px}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{text-align:center;padding:10px}
+  .step .num{width:46px;height:46px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:#fff;background:linear-gradient(120deg,var(--accent-2),var(--accent))}
+  .step h3{font-size:18px;font-weight:750;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* Premium */
+  .premium{background:linear-gradient(125deg,var(--accent-2),var(--accent));border-radius:32px;color:#fff;
+    padding:54px 40px;text-align:center;box-shadow:var(--shadow)}
+  .premium h2{font-size:clamp(26px,3.6vw,38px);font-weight:850}
+  .premium p{opacity:.95;margin:14px auto 26px;max-width:560px}
+  .plans{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+  .plan{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:18px 26px;min-width:150px}
+  .plan b{font-size:22px;display:block}
+  .plan span{font-size:13px;opacity:.9}
+  .plan.best{background:#fff;color:var(--accent)}
+  .premium .btn-primary{background:#fff;color:var(--accent);box-shadow:0 12px 26px rgba(0,0,0,.18)}
+
+  /* Privacy band */
+  .privacy{display:flex;align-items:center;gap:22px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:30px 34px;flex-wrap:wrap}
+  .privacy .ico{margin:0;flex:none;width:60px;height:60px}
+  .privacy h3{font-size:20px;font-weight:800}
+  .privacy p{color:var(--muted);margin-top:4px}
+
+  /* Final CTA */
+  .final{text-align:center}
+  .final h2{font-size:clamp(28px,4vw,44px);font-weight:850;letter-spacing:-.02em}
+  .final p{color:var(--muted);font-size:18px;margin:14px 0 26px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;margin-top:30px}
+  .foot-in{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .foot-links{display:flex;gap:20px;flex-wrap:wrap}
+  .foot-links a{color:var(--muted);font-size:14px;font-weight:600}
+  .foot-links a:hover{color:var(--accent)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;text-align:center}
+    .lead{margin-left:auto;margin-right:auto}
+    .cta-row,.badges{justify-content:center}
+    .features,.steps{grid-template-columns:1fr}
+    .phone{transform:none;margin-top:10px}
+    .hero{padding:48px 0 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="24" fill="#F0640A"/><g fill="#fff"><rect x="24" y="24" width="20" height="20" rx="5"/><rect x="56" y="24" width="20" height="20" rx="5"/><rect x="24" y="56" width="20" height="20" rx="5"/><rect x="56" y="56" width="9" height="9" rx="2"/><rect x="68" y="67" width="8" height="9" rx="2"/><rect x="56" y="69" width="6" height="7" rx="2"/></g></svg>
+      QR Gen 4U
+    </a>
+    <a class="btn btn-primary appstore-link" href="#">Download</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <span class="eyebrow">⚡ Scanner + Generator in one app</span>
+      <h1>Scan & create <span class="grad-text">QR codes</span> and barcodes — instantly</h1>
+      <p class="lead">Point your camera to open links, join Wi-Fi and save contacts. Create your own codes with custom colors, logos and templates. All on your device — no account needed.</p>
+      <div class="cta-row">
+        <a class="appstore appstore-link" href="#">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.4 1.6c.1 1-.3 2-.9 2.7-.7.8-1.7 1.4-2.7 1.3-.1-1 .4-2 .9-2.6.7-.8 1.8-1.3 2.7-1.4zM19 17.3c-.5 1.1-.7 1.6-1.3 2.6-.9 1.3-2.1 3-3.6 3-1.4 0-1.7-.9-3.5-.9s-2.2.9-3.5.9c-1.5 0-2.7-1.5-3.6-2.8C1 18.3.8 14 2.4 11.6c1-1.6 2.6-2.5 4.1-2.5 1.5 0 2.5 1 3.7 1 1.2 0 1.9-1 3.7-1 1.3 0 2.7.7 3.7 2-3.2 1.8-2.7 6.4 1.4 6.2z"/></svg>
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+        <a class="btn btn-ghost" href="#features">See features</a>
+      </div>
+      <div class="badges">
+        <span><i class="dot"></i> Free to use</span>
+        <span><i class="dot"></i> No account</span>
+        <span><i class="dot"></i> On-device privacy</span>
+      </div>
+    </div>
+
+    <div class="phone-wrap reveal in">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="scr-top">Scan <span class="accent">QR</span></div>
+          <div class="scr-cam">
+            <svg width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+              <g fill="none" stroke="#F0640A" stroke-width="5" stroke-linecap="round">
+                <path d="M30 48V34a4 4 0 0 1 4-4h14"/><path d="M120 48V34a4 4 0 0 0-4-4h-14"/>
+                <path d="M30 102v14a4 4 0 0 0 4 4h14"/><path d="M120 102v14a4 4 0 0 1-4 4h-14"/>
+              </g>
+              <g fill="#fff">
+                <rect x="50" y="50" width="16" height="16" rx="3"/><rect x="84" y="50" width="16" height="16" rx="3"/>
+                <rect x="50" y="84" width="16" height="16" rx="3"/>
+                <rect x="72" y="50" width="6" height="6" rx="1.5"/><rect x="72" y="62" width="6" height="6" rx="1.5"/>
+                <rect x="84" y="72" width="6" height="6" rx="1.5"/><rect x="96" y="72" width="4" height="6" rx="1.5"/>
+                <rect x="72" y="84" width="6" height="6" rx="1.5"/><rect x="84" y="84" width="6" height="6" rx="1.5"/>
+                <rect x="84" y="96" width="6" height="4" rx="1.5"/><rect x="72" y="96" width="6" height="4" rx="1.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="scr-tabbar" style="position:relative">
+            <span>Home</span><span>Templates</span>
+            <span class="scan-btn"></span>
+            <span>History</span><span>Settings</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Everything you need for codes</h2>
+      <p>One fast app to scan, create, customize and keep track of every QR code and barcode.</p>
+    </div>
+    <div class="features">
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg></div><h3>Scan anything</h3><p>QR codes and barcodes recognized instantly — from the camera or a photo.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 21v.01M17 21h.01M21 17h.01"/></svg></div><h3>Create for everything</h3><p>Link, Wi-Fi, contact, text, phone, SMS, e-mail, location and event.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 4 1 5.5-5-2.7-5 2.7 1-5.5-4-4 5.5-.8z"/></svg></div><h3>Make it yours</h3><p>Custom colors, your logo in the center and text under the code.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5v14M8 5v14M11 5v14M14 5v14M17 5v14M20 5v14"/></svg></div><h3>12+ barcode formats</h3><p>EAN, UPC, Code 128, Code 39, ITF, Codabar, PDF417, Aztec and more.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div><h3>Stunning templates</h3><p>Start from beautiful ready-made designs and share in a tap.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-7 3.3M3 4v4h4M12 7v5l3 2"/></svg></div><h3>History & sharing</h3><p>Everything you scan or create, organized — share, save or print.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Up and running in seconds</h2></div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h3>Download &amp; open</h3><p>No sign-up. Scanning and creating are free from the first launch.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Scan or create</h3><p>Point the camera, or build a custom QR / barcode in a few taps.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>Share &amp; keep</h3><p>Download, share or print — and find it later in your history.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREMIUM -->
+<section>
+  <div class="wrap">
+    <div class="premium reveal">
+      <h2>Go Premium, unlock it all</h2>
+      <p>Ad-free experience, batch scanning, full customization and social codes. Start with a free trial.</p>
+      <div class="plans">
+        <div class="plan"><b>Weekly</b><span>Free trial</span></div>
+        <div class="plan best"><b>Monthly</b><span>Most popular</span></div>
+        <div class="plan"><b>Yearly</b><span>Best value</span></div>
+      </div>
+      <a class="btn btn-primary appstore-link" href="#">Try it free</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="privacy reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div>
+        <h3>Your data stays on your device</h3>
+        <p>Scans and created codes are stored locally. No account, no tracking — your camera is used only on-device.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap reveal">
+    <h2>Ready to scan & create?</h2>
+    <p>Download QR Gen 4U and get started in seconds.</p>
+    <a class="appstore appstore-link" href="#" style="margin:0 auto">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.4 1.6c.1 1-.3 2-.9 2.7-.7.8-1.7 1.4-2.7 1.3-.1-1 .4-2 .9-2.6.7-.8 1.8-1.3 2.7-1.4zM19 17.3c-.5 1.1-.7 1.6-1.3 2.6-.9 1.3-2.1 3-3.6 3-1.4 0-1.7-.9-3.5-.9s-2.2.9-3.5.9c-1.5 0-2.7-1.5-3.6-2.8C1 18.3.8 14 2.4 11.6c1-1.6 2.6-2.5 4.1-2.5 1.5 0 2.5 1 3.7 1 1.2 0 1.9-1 3.7-1 1.3 0 2.7.7 3.7 2-3.2 1.8-2.7 6.4 1.4 6.2z"/></svg>
+      <span><small>Download on the</small><strong>App Store</strong></span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-in">
+    <div class="brand"><svg class="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#F0640A"/><g fill="#fff"><rect x="24" y="24" width="20" height="20" rx="5"/><rect x="56" y="24" width="20" height="20" rx="5"/><rect x="24" y="56" width="20" height="20" rx="5"/><rect x="56" y="56" width="9" height="9" rx="2"/></g></svg> QR Gen 4U</div>
+    <div class="foot-links">
+      <a href="https://evskyapps.github.io/qrgen-legal/privacy-policy.html">Privacy</a>
+      <a href="https://evskyapps.github.io/qrgen-legal/terms-of-use.html">Terms</a>
+      <a href="https://evskyapps.github.io/qrgen-legal/support.html">Support</a>
+      <a href="mailto:thewayprod1@gmail.com">Contact</a>
+    </div>
+    <div style="color:var(--muted);font-size:13px">© 2026 QR Gen 4U</div>
+  </div>
+</footer>
+
+<script>
+  // 🔧 Replace with your real App Store link (App Store Connect → App → "View on App Store").
+  var APPSTORE_URL = "https://apps.apple.com/app/idXXXXXXXXXX";
+  document.querySelectorAll(".appstore-link").forEach(function(a){ a.href = APPSTORE_URL; });
+
+  // Scroll reveal
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }});
+  },{threshold:.14});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
